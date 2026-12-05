@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Walimatulurus Syaza &amp; Khalis</title>
+
+    <!-- Google Fonts: Cormorant Garamond, Montserrat & Great Vibes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-pure-white: #FFFFFF;
+            --bg-cream: #FAF9F5;
+            --text-charcoal: #1C1C1C;
+            --text-muted: #555555;
+            --gold-classic: #C5A880;
+            --gold-dark: #9E7F55;
+            --border-line: #E8E5DF;
+            --shadow-soft: 0 15px 45px rgba(0, 0, 0, 0.03);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #F3F1EC;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-charcoal);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Bekas Mudah Alih (Mobile-First Frame) */
+        .mobile-container {
+            width: 100%;
+            max-width: 430px;
+            background-color: var(--bg-pure-white);
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.06);
+            overflow-x: hidden;
+            padding-bottom: 95px;
+        }
+
+        /* Tipografi Khas */
+        .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .script-font {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: var(--gold-dark);
+            line-height: 0.6;
+        }
+
+        /* ELEMEN MOTIF MELAYU KLASIK */
+        /* 1. Bucu Kerawang Tradisional */
+        .kerawang-corner {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            border: 1.5px solid var(--gold-classic);
+            pointer-events: none;
+            z-index: 2;
+            transition: all 0.6s ease;
+        }
+        .corner-tl { top: 26px; left: 26px; border-right: none; border-bottom: none; }
+        .corner-tr { top: 26px; right: 26px; border-left: none; border-bottom: none; }
+        .corner-bl { bottom: 26px; left: 26px; border-right: none; border-top: none; }
+        .corner-br { bottom: 26px; right: 26px; border-left: none; border-top: none; }
+
+        /* 2. Tekstur Halus Awan Larat (Songket Motif Watermark) */
+        .awan-larat-bg {
+            background-image: radial-gradient(var(--gold-classic) 0.6px, transparent 0.6px), 
+                              radial-gradient(var(--gold-classic) 0.6px, var(--bg-pure-white) 0.6px);
+            background-size: 22px 22px;
+            background-position: 0 0, 11px 11px;
+            opacity: 0.045;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 3. Pembahagi Bunga Pecah Lapan / Bunga Cengkih Klasik */
+        .pinterest-divider {
+            width: 70px;
+            height: 1px;
+            background-color: var(--gold-classic);
+            margin: 24px auto;
+            position: relative;
+        }
+
+        .pinterest-divider::after {
+            content: "❈";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg-pure-white);
+            padding: 0 6px;
+            font-size: 0.85rem;
+            color: var(--gold-dark);
+            transition: transform 0.5s ease;
+        }
+
+        .section:hover .pinterest-divider::after {
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+
+        .section-cream .pinterest-divider::after {
+            background: var(--bg-cream);
+        }
+
+        /* 1. SEKSYEN HERO (MUKA DEPAN) */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            background-color: var(--bg-cream);
+            position: relative;
+        }
+
+        .hero-border {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 1px solid rgba(197, 168, 128, 0.45);
+            pointer-events: none;
+            animation: borderPulse 4s ease-in-out infinite alternate;
+        }
+
+        .hero-top {
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInDown 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .hero-middle {
+            margin: auto 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-names {
+            font-size: 2.5rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--text-charcoal);
+            letter-spacing: 1px;
+            animation: zoomInSoft 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .hero-names span {
+            display: block;
+            margin: 15px 0;
+            animation: floatSoft 3.5s ease-in-out infinite alternate;
+        }
+
+        .hero-date {
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            color: var(--text-charcoal);
+            font-weight: 500;
+            margin-top: 24px;
+            animation: fadeInUp 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        /* Petunjuk Skrol Beranimasi */
+        .scroll-prompt {
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .scroll-indicator {
+            width: 14px;
+            height: 24px;
+            border: 1.5px solid var(--gold-dark);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .scroll-indicator::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 5px;
+            background: var(--gold-dark);
+            border-radius: 2px;
+            animation: scrollWheel 1.6s infinite ease-in-out;
+        }
+
+        /* Seksyen Umum */
+        .section {
+            padding: 55px 28px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-line);
+            position: relative;
+        }
+
+        .section-cream {
+            background-color: var(--bg-cream);
+        }
+
+        .bismillah {
+            font-size: 1.5rem;
+            color: var(--gold-dark);
+            margin-bottom: 20px;
+        }
+
+        .greeting {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .greetingopening {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+       .greetingtitle {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.8rem;
+    color: var(--gold-dark);
+    margin-bottom: 20px;
+
+        }
+
+        .parents-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-charcoal);
+            line-height: 1.5;
+            margin: 18px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .couple-full {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: var(--gold-dark);
+            margin: 20px 0;
+            line-height: 1.4;
+        }
+
+        /* Kotak Pantun Tradisional */
+        .pantun-box {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-style: italic;
+            margin-top: 24px;
+            padding: 18px;
+            border: 1px dashed rgba(197, 168, 128, 0.45);
+            background-color: #FDFAF6;
+            border-radius: 6px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .pantun-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(197, 168, 128, 0.12);
+        }
+
+        /* Kad Maklumat Butiran Majlis */
+        .details-box {
+            margin-top: 28px;
+        }
+
+        .details-item {
+            margin-bottom: 28px;
+            transition: transform 0.3s ease;
+        }
+
+        .details-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .details-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .details-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold-dark);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .details-value {
+            font-size: 1.15rem;
+            font-weight: 400;
+            color: var(--text-charcoal);
+        }
+
+        /* Countdown Timer */
+        .countdown-box {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .time-unit {
+            background: var(--bg-pure-white);
+            border: 1px solid var(--border-line);
+            padding: 12px 6px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .time-unit:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold-classic);
+            box-shadow: 0 10px 25px rgba(197, 168, 128, 0.18);
+        }
+
+        .time-unit span {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-charcoal);
+        }
+
+        .time-unit small {
+            display: block;
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Butang Elegan & Interaktif */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 14px 24px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            cursor: pointer;
+            border: none;
+            margin-top: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-dark {
+            background-color: var(--text-charcoal);
+            color: var(--bg-pure-white);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-dark:hover {
+            background-color: var(--gold-dark);
+            box-shadow: 0 8px 24px rgba(158, 127, 85, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-charcoal);
+            border: 1px solid var(--text-charcoal);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--text-charcoal);
+            color: var(--bg-pure-white);
+            transform: translateY(-2px);
+        }
+
+        /* Borang RSVP */
+        .rsvp-container {
+            background-color: var(--bg-cream);
+            border: 1px solid var(--border-line);
+            border-radius: 8px;
+            padding: 24px 20px;
+            text-align: left;
+            margin-top: 24px;
+            box-shadow: var(--shadow-soft);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .rsvp-container:hover {
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            color: var(--text-charcoal);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border-line);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            background-color: var(--bg-pure-white);
+            color: var(--text-charcoal);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold-dark);
+            box-shadow: 0 0 0 3px rgba(197, 168, 128, 0.15);
+        }
+
+        .rsvp-deadline {
+            display: inline-block;
+            border-bottom: 1px solid var(--gold-classic);
+            color: var(--gold-dark);
+            padding-bottom: 4px;
+            font-size: 0.78rem;
+            margin-top: 8px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .rsvp-success {
+            display: none;
+            text-align: center;
+            padding: 10px 0;
+            animation: fadeInScale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        /* Senarai Tetamu */
+        .wishes-container {
+            margin-top: 28px;
+            max-height: 280px;
+            overflow-y: auto;
+            text-align: left;
+            padding-right: 4px;
+        }
+
+        .wish-item {
+            border-bottom: 1px solid var(--border-line);
+            padding: 16px 0;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .wish-item:last-child {
+            border-bottom: none;
+        }
+
+        .wish-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .wish-name {
+            font-weight: 600;
+            color: var(--text-charcoal);
+        }
+
+        .wish-badge {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold-dark);
+            font-weight: 600;
+        }
+
+        .wish-text {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        /* Senarai Hubungi */
+        .contact-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-line);
+            transition: transform 0.2s ease;
+        }
+
+        .contact-row:hover {
+            transform: translateX(4px);
+        }
+
+        .contact-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .contact-name {
+            text-align: left;
+        }
+
+        .contact-name strong {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .contact-name span {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .contact-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .contact-btn {
+            font-size: 0.72rem;
+            text-decoration: none;
+            color: var(--text-charcoal);
+            border: 1px solid var(--text-charcoal);
+            padding: 6px 14px;
+            border-radius: 2px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .contact-btn:hover {
+            border-color: var(--gold-dark);
+            color: var(--gold-dark);
+        }
+
+        .contact-btn.wa {
+            background-color: var(--text-charcoal);
+            color: var(--bg-pure-white);
+        }
+
+        .contact-btn.wa:hover {
+            background-color: #25D366;
+            border-color: #25D366;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
+        }
+
+        /* Floating Audio Controller */
+        .audio-float {
+            position: fixed;
+            bottom: 84px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .music-btn {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1.5px solid var(--gold-classic);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+            outline: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 24px rgba(197, 168, 128, 0.28);
+        }
+
+        .music-icon {
+            font-size: 1.25rem;
+            color: var(--gold-dark);
+            user-select: none;
+        }
+
+        .rotating {
+            animation: diskRotate 4s linear infinite;
+        }
+
+        @keyframes diskRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Menu Navigasi Bawah Minimalis */
+        .bottom-nav {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 398px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-line);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            z-index: 999;
+            border-radius: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: 0.25s;
+            padding: 6px 12px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .nav-item.active, .nav-item:hover {
+            color: var(--gold-dark);
+            background: rgba(197, 168, 128, 0.1);
+        }
+
+        /* ANIMASI SCROLL REVEAL & KEYFRAMES */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes zoomInSoft {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes floatSoft {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px); }
+        }
+
+        @keyframes borderPulse {
+            from { border-color: rgba(197, 168, 128, 0.35); }
+            to { border-color: rgba(197, 168, 128, 0.8); }
+        }
+
+        @keyframes scrollWheel {
+            0% { opacity: 0; transform: translate(-50%, 0); }
+            40% { opacity: 1; }
+            100% { opacity: 0; transform: translate(-50%, 8px); }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+
+        <!-- 1. SEKSYEN HERO -->
+        <section class="hero" id="utama">
+            <div class="hero-border"></div>
+            <div class="kerawang-corner corner-tl"></div>
+            <div class="kerawang-corner corner-tr"></div>
+            <div class="kerawang-corner corner-bl"></div>
+            <div class="kerawang-corner corner-br"></div>
+            <div class="awan-larat-bg"></div>
+
+            <p class="hero-top">Walimatulurus</p>
+
+            <div class="hero-middle">
+                <h1 class="hero-names serif">
+                    Syaza Amirah
+                    <span>&amp;</span>
+                    Khalis Ridhwan
+                </h1>
+                <div class="pinterest-divider"></div>
+                <p class="hero-date serif">SABTU &bull; 09.01.2027</p>
+            </div>
+
+            <div class="scroll-prompt">
+                <div class="scroll-indicator"></div>
+                <span>Scroll Untuk Jemputan</span>
+            </div>
+        </section>
+
+        <!-- 2. GREETINGS & IBU BAPA -->
+        <section class="section reveal">
+            <p class="greetingtitle">Undangan Majlis Perkahwinan</p>
+            <p class="greetingopening">Assalamualaikum wbt & salam sejahtera</p>
+
+            <div class="couple-full serif">
+                Nordin Bin Musa<br>
+                &amp;<br>
+                Norhayati Binti Slamat
+            </div>
+
+            <p class="greeting">Dengan penuh kesyukuran, kami menjemput Tuan / Puan / Encik / Cik seisi keluarga ke majlis perkahwinan puteri kami:</p>
+
+            <div class="pinterest-divider"></div>
+
+            <div class="couple-full serif">
+                Nurul Syaza Amirah <br>
+                &amp;<br>
+                Ahmad Khalis Ridhwan
+            </div>
+
+            <div class="pantun-box serif">
+                Melayang serindit di atas perigi,<br>
+                Singgah merimbun di pohon jati;<br>
+                Silaan kami setulus hati,<br>
+                Harap sudi datang menyeri.
+            </div>
+        </section>
+
+        <!-- 3. BUTIRAN MAJLIS -->
+        <section class="section section-cream reveal" id="lokasi">
+            <p class="hero-top" style="font-size: 0.65rem;">Tarikh &amp; Tempat</p>
+            <h2 class="serif" style="font-size: 2rem; margin-top: 8px;">Atur Cara Majlis</h2>
+            <div class="pinterest-divider"></div>
+
+            <div class="details-box">
+                <div class="details-item">
+                    <p class="details-label">Tarikh</p>
+                    <p class="details-value serif">Sabtu, 9 Januari 2027</p>
+                </div>
+
+                <div class="details-item">
+                    <p class="details-label">Waktu Majlis</p>
+                    <p class="details-value serif">11:00 Pagi - 4:00 Petang</p>
+                </div>
+
+                <div class="details-item">
+                    <p class="details-label">Lokasi</p>
+                    <p class="details-value serif" style="line-height: 1.5;">
+                        D'Kebun Homestay Wedding Village,<br>Seri Iskandar, Perak
+                    </p>
+                </div>
+
+                <div class="details-item">
+                    <p class="details-label">Kod Pakaian</p>
+                    <p class="details-value serif" style="font-size: 1rem; font-style: italic;">
+                        Sopan &amp; Mengikut Syarie
+                    </p>
+                </div>
+            </div>
+
+            <div class="countdown-box" id="countdown">
+                <div class="time-unit"><span id="days">00</span><small>Hari</small></div>
+                <div class="time-unit"><span id="hours">00</span><small>Jam</small></div>
+                <div class="time-unit"><span id="minutes">00</span><small>Minit</small></div>
+                <div class="time-unit"><span id="seconds">00</span><small>Saat</small></div>
+            </div>
+
+            <div style="margin-top: 32px;">
+                <a href="https://maps.app.goo.gl/mUPd7xuw9A4kUmee7?g_st=ic" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+                    📍 Lokasi (Google Maps)
+                </a>
+            </div>
+        </section>
+
+        <!-- 4. RSVP TERBINA -->
+        <section class="section reveal" id="rsvp">
+            <p class="hero-top" style="font-size: 0.65rem;">Kehadiran</p>
+            <h2 class="serif" style="font-size: 2rem; margin-top: 8px;">Borang RSVP</h2>
+            <div class="rsvp-deadline">Sila Sahkan Sebelum: 1 Januari 2027</div>
+
+            <div class="rsvp-container">
+                <form id="pinterestRsvpForm">
+                    <div class="form-group">
+                        <label>Nama Tetamu</label>
+                        <input type="text" id="guestName" class="form-control" placeholder="Masukkan nama penuh" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kehadiran</label>
+                        <select id="guestStatus" class="form-control" required>
+                            <option value="Hadir">Hadir</option>
+                            <option value="Tidak Hadir">Tidak Hadir</option>
+                            <option value="Tidak Pasti">Tidak Pasti</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="paxGroup">
+                        <label>Bilangan Pax</label>
+                        <input type="number" id="guestPax" class="form-control" placeholder="Contoh: 2" min="1" max="20" value="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Titipan Ucapan / Doa</label>
+                        <textarea id="guestWish" class="form-control" rows="3" placeholder="Sampaikan ucapan tulus anda..."></textarea>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="btn btn-dark">Hantar RSVP Anda</button>
+                </form>
+
+                <div class="rsvp-success" id="rsvpSuccessBox">
+                    <h3 class="serif" style="font-size: 1.5rem; color: var(--gold-dark); margin-bottom: 8px;">Terima Kasih!</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px;">
+                        Terima kasih atas maklum balas dan titipan doa anda.
+                    </p>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; border-top: 1px solid var(--border-line); padding-top: 32px;">
+                <p class="hero-top" style="font-size: 0.6rem;">Titipan Doa</p>
+                <h3 class="serif" style="font-size: 1.5rem; margin-top: 4px;">Ucapan Tetamu</h3>
+
+                <div class="wishes-container" id="wishesContainer">
+                    <p class="wish-text" id="noWishesMessage">Memuatkan ucapan tetamu...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. HUBUNGI WAKIL KELUARGA -->
+        <section class="section section-cream reveal" id="hubungi" style="border-bottom: none;">
+            <p class="hero-top" style="font-size: 0.65rem;">Pertanyaan</p>
+            <h2 class="serif" style="font-size: 2rem; margin-top: 8px;">Hubungi Kami</h2>
+            <div class="pinterest-divider"></div>
+
+            <div style="margin-top: 20px;">
+                <div class="contact-row">
+                    <div class="contact-name">
+                        <strong>Along Hadi</strong>
+                        <span>019-428 5687</span>
+                    </div>
+                    <div class="contact-actions">
+                        <a href="tel:+60194285687" class="contact-btn">Call</a>
+                        <a href="https://wa.me/60194285687" target="_blank" class="contact-btn wa">WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="contact-row">
+                    <div class="contact-name">
+                        <strong>Angah Wafi</strong>
+                        <span>019-524 0475</span>
+                    </div>
+                    <div class="contact-actions">
+                        <a href="tel:+60195240475" class="contact-btn">Call</a>
+                        <a href="https://wa.me/60195240475" target="_blank" class="contact-btn wa">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pinterest-divider" style="margin-top: 40px;"></div>
+            <p class="serif" style="font-style: italic; font-size: 1.05rem; color: var(--text-muted); padding: 0 16px;">
+                "Semoga dengan kehadiran dan keberkatan doa kalian akan menambah seri serta keredhaan pada hari bahagia kami."
+            </p>
+        </section>
+
+        <!-- Floating Music Controller -->
+        <div class="audio-float">
+            <button id="musicBtn" class="music-btn" onclick="togglePlay()" aria-label="Toggle Background Music">
+                <span id="musicIcon" class="music-icon">🎵</span>
+            </button>
+            <audio id="bgMusic" loop preload="auto">
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                Pelayar anda tidak menyokong audio HTML5.
+            </audio>
+        </div>
+
+        <!-- Navigasi Pintar (Bawah) -->
+        <nav class="bottom-nav">
+            <a href="#utama" class="nav-item active">Utama</a>
+            <a href="#lokasi" class="nav-item">Lokasi</a>
+            <a href="#rsvp" class="nav-item">RSVP</a>
+            <a href="#hubungi" class="nav-item">Hubungi</a>
+        </nav>
+
+    </div>
+
+    <!-- JAVASCRIPT LENGKAP -->
+    <script>
+        /* =========================================================================
+           TEMPAT TAMPAL LINK GOOGLE APPS SCRIPT / GOOGLE SHEET (WEB APP URL)
+           Panduan ringkas:
+           1. Buka Google Sheet anda -> Extensions -> Apps Script
+           2. Deploy as Web App -> Anyone
+           3. Salin URL Web App dan tampal di dalam tanda petik di bawah:
+           ========================================================================= */
+        const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxmKRDfhaAwzmO5KOpp4n_4-sKeVAfQK8_uRRjLVIBxj8vTylR0pnmObi-4Caa9EnSfKw/exec";
+
+        // Paparkan ucapan tetamu yang dibaca daripada Google Sheets.
+        function createWishElement(item) {
+            const wishElement = document.createElement("div");
+            wishElement.className = "wish-item";
+
+            const header = document.createElement("div");
+            header.className = "wish-header";
+
+            const guestName = document.createElement("span");
+            guestName.className = "wish-name";
+            guestName.textContent = item.name || "Tetamu";
+
+            const guestStatus = document.createElement("span");
+            guestStatus.className = "wish-badge";
+            guestStatus.textContent = item.status || "Hadir";
+
+            const wishText = document.createElement("p");
+            wishText.className = "wish-text";
+            wishText.textContent = item.wish || "";
+
+            header.append(guestName, guestStatus);
+            wishElement.append(header, wishText);
+            return wishElement;
+        }
+
+        async function loadWishesFromSheet() {
+            const isConfigured = GOOGLE_SHEET_WEBAPP_URL &&
+                !GOOGLE_SHEET_WEBAPP_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEBAPP_URL_HERE");
+
+            if (!isConfigured) {
+                const emptyMessage = document.getElementById("noWishesMessage");
+                if (emptyMessage) emptyMessage.textContent = "Ucapan tetamu akan dipaparkan di sini.";
+                return;
+            }
+
+            try {
+                const response = await fetch(GOOGLE_SHEET_WEBAPP_URL, { cache: "no-store" });
+                if (!response.ok) throw new Error("HTTP " + response.status);
+
+                const data = await response.json();
+                if (!Array.isArray(data)) throw new Error("Format data Google Sheets tidak sah.");
+
+                wishesContainer.replaceChildren();
+                const wishes = data.filter(item =>
+                    item && item.wish &&
+                    item.wish.toString().trim() !== "" &&
+                    item.wish.toString().trim() !== "Tiada ucapan."
+                );
+
+                if (wishes.length === 0) {
+                    const emptyMessage = document.createElement("p");
+                    emptyMessage.className = "wish-text";
+                    emptyMessage.textContent = "";
+                    wishesContainer.appendChild(emptyMessage);
+                    return;
+                }
+
+                // doGet returns the latest wishes first.
+                wishes.forEach(item => wishesContainer.appendChild(createWishElement(item)));
+            } catch (err) {
+                console.error("Gagal memuatkan ucapan daripada Google Sheets:", err);
+                const emptyMessage = document.getElementById("noWishesMessage");
+                if (emptyMessage) emptyMessage.textContent = "Ucapan tetamu tidak dapat dimuatkan buat masa ini.";
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", loadWishesFromSheet);
+
+        // 1. KIRAAN DETIK
+        const targetDate = new Date("2027-01-09T11:00:00+08:00").getTime();
+
+        const countdownFn = setInterval(function() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference < 0) {
+                clearInterval(countdownFn);
+                document.getElementById("countdown").innerHTML = "<p class='serif' style='grid-column: span 4; font-weight:600; color: var(--gold-dark);'>Alhamdulillah, Majlis Telah Berlangsung.</p>";
+                return;
+            }
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = String(days).padStart(2, '0');
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+        }, 1000);
+
+        // 2. KAWALAN AUDIO / MUZIK LATAR
+        const bgMusic = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicIcon = document.getElementById('musicIcon');
+        let isPlaying = false;
+
+        function togglePlay() {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicIcon.innerText = "🔇";
+                musicBtn.classList.remove('rotating');
+            } else {
+                bgMusic.play().then(() => {
+                    musicIcon.innerText = "🎵";
+                    musicBtn.classList.add('rotating');
+                }).catch(err => {
+                    console.log("Audio play prevented:", err);
+                });
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Mainkan muzik secara automatik selepas interaksi pertama pengguna
+        document.addEventListener('click', function() {
+            if (!isPlaying) {
+                togglePlay();
+            }
+        }, { once: true });
+
+        // 3. HANTAR RSVP KE GOOGLE SHEETS (tanpa menghantar RSVP ke WhatsApp)
+        const guestStatus = document.getElementById("guestStatus");
+        const paxGroup = document.getElementById("paxGroup");
+        const rsvpForm = document.getElementById("pinterestRsvpForm");
+        const rsvpSuccessBox = document.getElementById("rsvpSuccessBox");
+        const wishesContainer = document.getElementById("wishesContainer");
+        const submitBtn = document.getElementById("submitBtn");
+
+        guestStatus.addEventListener("change", function() {
+            paxGroup.style.display = guestStatus.value === "Tidak Hadir" ? "none" : "block";
+        });
+
+        rsvpForm.addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("guestName").value.trim();
+            const status = guestStatus.value;
+            const pax = status !== "Tidak Hadir"
+                ? (document.getElementById("guestPax").value || "1")
+                : "0";
+            const wish = document.getElementById("guestWish").value.trim() || "Tiada ucapan.";
+
+            const isConfigured = GOOGLE_SHEET_WEBAPP_URL &&
+                !GOOGLE_SHEET_WEBAPP_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEBAPP_URL_HERE");
+
+            if (!isConfigured) {
+                alert("Pautan Google Sheets belum ditetapkan. Sila hubungi pihak keluarga.");
+                return;
+            }
+
+            const originalBtnText = submitBtn.innerText;
+            submitBtn.innerText = "Menghantar...";
+            submitBtn.disabled = true;
+
+            try {
+                // text/plain is a simple cross-origin request. Apps Script reads the JSON
+                // string from e.postData.contents. no-cors means the browser cannot read
+                // the server response, so verify the new row in Google Sheets when testing.
+                await fetch(GOOGLE_SHEET_WEBAPP_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: {
+                        "Content-Type": "text/plain;charset=utf-8"
+                    },
+                    body: JSON.stringify({
+                        timestamp: new Date().toLocaleString("ms-MY"),
+                        name: name,
+                        status: status,
+                        pax: pax,
+                        wish: wish
+                    })
+                });
+
+                // Add the guest's wish to the page after the POST request is sent.
+                if (status === "Hadir" || status === "Tidak Pasti") {
+                    const emptyMessage = document.getElementById("noWishesMessage");
+                    if (emptyMessage) emptyMessage.remove();
+
+                    if (wish !== "Tiada ucapan.") {
+                        wishesContainer.insertBefore(
+                            createWishElement({ name: name, status: status, wish: wish }),
+                            wishesContainer.firstChild
+                        );
+                    }
+                }
+
+                rsvpForm.style.display = "none";
+                rsvpSuccessBox.style.display = "block";
+            } catch (error) {
+                console.error("Ralat menghantar ke Google Sheets:", error);
+                alert("Tidak berjaya menghantar RSVP. Sila cuba lagi.");
+                submitBtn.innerText = originalBtnText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // 4. SCROLL REVEAL OBSERVER
+        const reveals = document.querySelectorAll(".reveal");
+        const observerOptions = { threshold: 0.15, rootMargin: "0px 0px -40px 0px" };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                }
+            });
+        }, observerOptions);
+
+        reveals.forEach(el => revealObserver.observe(el));
+
+        // 5. NAVIGASI SKROL AKTIF
+        const sections = document.querySelectorAll("section");
+        const navItems = document.querySelectorAll(".nav-item");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove("active");
+                if (item.getAttribute("href").slice(1) === current) {
+                    item.classList.add("active");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
