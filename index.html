@@ -423,6 +423,84 @@
             transform: translateY(-2px);
         }
 
+        /* Aturcara Majlis */
+        .schedule-section {
+            background: #F8F2EE;
+            padding: 52px 28px;
+        }
+
+        .schedule-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-style: italic;
+            font-weight: 400;
+            line-height: 1.15;
+            color: #49383A;
+            margin-bottom: 24px;
+        }
+
+        .schedule-card {
+            border: 1px solid rgba(197, 168, 128, 0.55);
+            border-radius: 34px;
+            padding: 30px 22px;
+            background: rgba(255, 255, 255, 0.42);
+            box-shadow: 0 8px 24px rgba(75, 54, 48, 0.035);
+            position: relative;
+        }
+
+        .schedule-card::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(197, 168, 128, 0.42);
+            border-radius: 29px;
+            pointer-events: none;
+        }
+
+        .schedule-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(28px, 0.7fr) minmax(0, 1.2fr);
+            align-items: center;
+            gap: 10px;
+            padding: 24px 0;
+            position: relative;
+            z-index: 1;
+            text-align: left;
+        }
+
+        .schedule-row:first-child { padding-top: 18px; }
+        .schedule-row:last-child { padding-bottom: 18px; }
+
+        .schedule-time {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #49383A;
+            white-space: nowrap;
+        }
+
+        .schedule-leader {
+            border-bottom: 2px dotted rgba(158, 127, 85, 0.55);
+            min-width: 18px;
+            transform: translateY(3px);
+        }
+
+        .schedule-event {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            line-height: 1.25;
+            color: #49383A;
+            text-align: right;
+        }
+
+        @media (max-width: 360px) {
+            .schedule-section { padding-left: 18px; padding-right: 18px; }
+            .schedule-card { padding: 24px 15px; border-radius: 28px; }
+            .schedule-row { grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1.1fr); gap: 7px; }
+            .schedule-time { font-size: 1.05rem; }
+            .schedule-event { font-size: 1.18rem; }
+        }
+
         /* Borang RSVP */
         .rsvp-container {
             background-color: var(--bg-cream);
@@ -972,6 +1050,33 @@
             </div>
         </section>
 
+        <!-- 4. ATURCARA MAJLIS -->
+        <section class="section schedule-section reveal" id="aturcara">
+            <h2 class="schedule-title">Aturcara Majlis</h2>
+            <div class="schedule-card">
+                <div class="schedule-row">
+                    <p class="schedule-time">11:00 pagi</p>
+                    <span class="schedule-leader" aria-hidden="true"></span>
+                    <p class="schedule-event">Ketibaan tetamu</p>
+                </div>
+                <div class="schedule-row">
+                    <p class="schedule-time">12:30 tengah hari</p>
+                    <span class="schedule-leader" aria-hidden="true"></span>
+                    <p class="schedule-event">Ketibaan pengantin</p>
+                </div>
+                <div class="schedule-row">
+                    <p class="schedule-time">1:00 petang</p>
+                    <span class="schedule-leader" aria-hidden="true"></span>
+                    <p class="schedule-event">Makan beradab</p>
+                </div>
+                <div class="schedule-row">
+                    <p class="schedule-time">4:00 petang</p>
+                    <span class="schedule-leader" aria-hidden="true"></span>
+                    <p class="schedule-event">Majlis bersurai</p>
+                </div>
+            </div>
+        </section>
+
         <!-- 4. RSVP TERBINA -->
         <section class="section reveal" id="rsvp">
             <p class="hero-top" style="font-size: 0.65rem;">Kehadiran</p>
@@ -990,6 +1095,7 @@
                         <select id="guestStatus" class="form-control" required>
                             <option value="Hadir">Hadir</option>
                             <option value="Tidak Hadir">Tidak Hadir</option>
+                           
                         </select>
                     </div>
 
