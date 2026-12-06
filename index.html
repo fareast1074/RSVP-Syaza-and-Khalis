@@ -162,8 +162,11 @@
 
         .hero-middle {
             margin: auto 0;
+            width: 100%;
+            max-width: 390px;
             position: relative;
             z-index: 1;
+            padding: 24px 0 12px;
         }
 
         .hero-names {
@@ -729,37 +732,169 @@
             from { opacity: 0; transform: scale(0.95); }
             to { opacity: 1; transform: scale(1); }
         }
+
+        /* Muka depan diselaraskan dengan rujukan: minimal, lapang dan elegan. */
+        .hero {
+            min-height: 100svh;
+            min-height: 100vh;
+            padding: 0 28px;
+            justify-content: center;
+            background: #fffefa;
+            overflow: hidden;
+        }
+
+        .hero-border {
+            top: 2px;
+            left: 2px;
+            right: 2px;
+            bottom: 2px;
+            border-color: #d8d4ca;
+            animation: none;
+        }
+
+        .hero-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1;
+            text-align: center;
+            padding-top: 2px;
+        }
+
+        .hero-mark { display: none; }
+
+        .hero-monogram {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-style: italic;
+            font-weight: 400;
+            letter-spacing: 7px;
+            color: #888879;
+            line-height: 1.5;
+        }
+
+        .hero-monogram span { letter-spacing: 2px; }
+
+        .hero-top {
+            font-size: 0.58rem;
+            letter-spacing: 3px;
+            font-weight: 400;
+            color: #77766f;
+            margin-top: 42px;
+        }
+
+        .hero-middle {
+            margin: 0;
+            max-width: 100%;
+            padding: 0;
+            transform: translateY(2px);
+        }
+
+        .hero-names {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.65rem, 9vw, 3.45rem);
+            line-height: 1.12;
+            letter-spacing: -1.2px;
+            font-weight: 400;
+            color: #292925;
+            animation: none;
+        }
+
+        .hero-ampersand {
+            display: block;
+            margin: 8px 0 12px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            line-height: 1;
+            font-style: italic;
+            color: #999783;
+        }
+
+        .hero-line {
+            width: 54px;
+            height: 1px;
+            margin: 25px auto 14px;
+            background: #999783;
+        }
+
+        .hero-date {
+            margin-top: 0;
+            font-size: 0.58rem;
+            letter-spacing: 3px;
+            font-weight: 400;
+            color: #77766f;
+            animation: none;
+        }
+
+        .scroll-arrow {
+            position: absolute;
+            bottom: 43px;
+            left: 50%;
+            width: 24px;
+            height: 31px;
+            transform: translateX(-50%);
+            display: block;
+            z-index: 2;
+            animation: arrowFloat 1.8s ease-in-out infinite;
+        }
+
+        .arrow-stem {
+            position: absolute;
+            top: 0;
+            left: 11px;
+            width: 1px;
+            height: 24px;
+            background: #999783;
+        }
+
+        .arrow-head {
+            position: absolute;
+            left: 5px;
+            bottom: 2px;
+            width: 13px;
+            height: 13px;
+            border-right: 1px solid #999783;
+            border-bottom: 1px solid #999783;
+            transform: rotate(45deg);
+        }
+
+        @keyframes arrowFloat {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, 7px); }
+        }
+
+        @media (max-width: 360px) {
+            .hero-names { font-size: 2.55rem; }
+            .hero-top { margin-top: 34px; }
+        }
     </style>
 </head>
 <body>
 
     <div class="mobile-container">
 
-        <!-- 1. SEKSYEN HERO -->
-        <section class="hero" id="utama">
-            <div class="hero-border"></div>
-            <div class="kerawang-corner corner-tl"></div>
-            <div class="kerawang-corner corner-tr"></div>
-            <div class="kerawang-corner corner-bl"></div>
-            <div class="kerawang-corner corner-br"></div>
-            <div class="awan-larat-bg"></div>
-
-            <p class="hero-top">Walimatulurus</p>
+        <!-- 1. SEKSYEN HERO — COVER EDITORIAL MINIMALIS -->
+        <section class="hero" id="utama" aria-label="Jemputan perkahwinan Syaza dan Khalis">
+            <div class="hero-border" aria-hidden="true"></div>
+            <div class="hero-header">
+                <div class="hero-mark" aria-hidden="true">✳</div>
+                <p class="hero-monogram">S <span>·</span> K</p>
+                <p class="hero-top">Walimatulurus</p>
+            </div>
 
             <div class="hero-middle">
-                <h1 class="couple-full serif">
-                    Syaza Amirah
-                    <br><span>&amp;</span>
-                    <br> Khalis Ridhwan
-                </h1>
-                <div class="pinterest-divider"></div>
-                <p class="hero- serif">SABTU &bull; 09.01.2027</p>
+                <h1 class="hero-names">Syaza Amirah</h1>
+                <span class="hero-ampersand" aria-hidden="true">&amp;</span>
+                <p class="hero-names">Khalis Ridhwan</p>
+                <div class="hero-line" aria-hidden="true"></div>
+                <p class="hero-date">SABTU &bull; 09.01.2027</p>
             </div>
 
-            <div class="scroll-prompt">
-                <div class="scroll-indicator"></div>
-                <span>Scroll Untuk Jemputan</span>
-            </div>
+            <a class="scroll-arrow" href="#jemputan" aria-label="Skrol ke bahagian jemputan">
+                <span class="arrow-stem" aria-hidden="true"></span>
+                <span class="arrow-head" aria-hidden="true"></span>
+            </a>
         </section>
 
         <!-- 2. GREETINGS & IBU BAPA -->
@@ -855,7 +990,6 @@
                         <select id="guestStatus" class="form-control" required>
                             <option value="Hadir">Hadir</option>
                             <option value="Tidak Hadir">Tidak Hadir</option>
-                            <option value="Tidak Pasti">Tidak Pasti</option>
                         </select>
                     </div>
 
@@ -1086,9 +1220,17 @@
         const wishesContainer = document.getElementById("wishesContainer");
         const submitBtn = document.getElementById("submitBtn");
 
-        guestStatus.addEventListener("change", function() {
-            paxGroup.style.display = guestStatus.value === "Tidak Hadir" ? "none" : "block";
-        });
+        const guestPax = document.getElementById("guestPax");
+
+        function updatePaxAvailability() {
+            const notAttending = guestStatus.value === "Tidak Hadir";
+            paxGroup.style.display = notAttending ? "none" : "block";
+            guestPax.disabled = notAttending;
+            guestPax.setAttribute("aria-disabled", String(notAttending));
+        }
+
+        guestStatus.addEventListener("change", updatePaxAvailability);
+        updatePaxAvailability();
 
         rsvpForm.addEventListener("submit", async function(e) {
             e.preventDefault();
